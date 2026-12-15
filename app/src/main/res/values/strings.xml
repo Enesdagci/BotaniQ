@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">BitkiTakip</string>
+    <string name="appTitle">BotaniQ</string>
+    <string name="buttonPlants">Bitkilerim</string>
+    <string name="buttonAddPlant">Bitkli Ekle</string>
+    <string name="buttonSettings">Ayarlar</string>
+
+</resources>
