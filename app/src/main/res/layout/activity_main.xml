@@ -27,7 +27,7 @@
         android:textSize="24sp" />
 
     <Button
-        android:id="@+id/buttonAddTree"
+        android:id="@+id/buttonAddPlant"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:backgroundTint="#93C572"
