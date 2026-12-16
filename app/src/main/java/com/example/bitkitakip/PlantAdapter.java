@@ -1,3 +1,10 @@
+package com.example.bitkitakip;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.List;
 
 public class PlantAdapter extends
         RecyclerView.Adapter<PlantAdapter.PlantHolder> {
@@ -17,5 +24,15 @@ public class PlantAdapter extends
         String[] plant = plants.get(index);
         holder.nameText.setText(plant[0]);
     }
-    )
+    @Override
+    public int getItemCount(){
+        return plants.size();
+    }
+    static class PlantHolder extends RecyclerView.ViewHolder{
+        TextView nameText;
+        PlantHolder(View view){
+            super(view);
+            nameText = view.findViewById(R.id.namePlant);
+        }
+    }
 }
