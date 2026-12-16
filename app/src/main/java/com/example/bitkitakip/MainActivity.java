@@ -20,7 +20,6 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-
         plantsButton = findViewById(R.id.buttonPlants);
         addPlantButton = findViewById(R.id.buttonAddPlant);
         settingsButton = findViewById(R.id.buttonSettings);
