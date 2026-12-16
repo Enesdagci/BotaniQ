@@ -4,5 +4,5 @@
     <string name="buttonPlants">Bitkilerim</string>
     <string name="buttonAddPlant">Bitki Ekle</string>
     <string name="buttonSettings">Ayarlar</string>
-
+    <string name="textPlantName">Bitkilerim</string>
 </resources>
