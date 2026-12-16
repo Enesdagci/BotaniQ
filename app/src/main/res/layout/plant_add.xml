@@ -7,4 +7,38 @@
     android:layout_height="match_parent"
     tools:context=".PlantAddActivity">
 
+    <TextView
+        android:id="@+id/plantAddTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/textPlantAddTitle"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <EditText
+        android:id="@+id/plants_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="24dp"
+        android:hint="@string/textNewPlantName"
+        android:gravity="center"/>
+    <EditText
+        android:id="@+id/plants_types"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="24dp"
+        android:hint="@string/textNewPlantType"
+        android:gravity="center"/>
+    <EditText
+        android:id="@+id/plants_watering"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="24dp"
+        android:hint="@string/textNewPlantWatering"
+        android:gravity="center"/>
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/buttonSave"/>
+
 </androidx.constraintlayout.widget.ConstraintLayout>

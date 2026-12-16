@@ -5,4 +5,9 @@
     <string name="buttonAddPlant">Bitki Ekle</string>
     <string name="buttonSettings">Ayarlar</string>
     <string name="textPlantName">Bitkilerim</string>
+    <string name="textPlantAddTitle">Yeni Bitki</string>
+    <string name="textNewPlantName">Bitki ismini giriniz.</string>
+    <string name="textNewPlantType">Bitki Türünü giriniz.</string>
+    <string name="textNewPlantWatering">Bitki Kaç kere sulanacak</string>
+    <string name="buttonSave">Kaydet</string>
 </resources>
