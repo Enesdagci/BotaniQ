@@ -5,13 +5,15 @@
     android:orientation="vertical"
     android:padding="16dp">
 
-    <TextView android:id="@+id/namePlant"
+    <TextView
+        android:id="@+id/namePlant"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textSize="18sp"
         android:textStyle="italic"/>
 
     <TextView
+        android:id="@+id/typePlant"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textSize="14sp"/>
