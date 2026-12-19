@@ -11,6 +11,8 @@
     <string name="textNewPlantWatering">Bitki kaç günde bir sulanacak</string>
     <string name="buttonSave">Kaydet</string>
     <string name="themeSettings">Tema ayarı</string>
-    <string name="settingWelcome">Ayarlara Hoşgeldiniz</string>
+    <string name="settingWelcome">Ayarlara Hoşgeldiniz.</string>
+    <string name="plantAddWarning">Not boş olamaz!</string>
     <string name="plantDeleted">Bitki Silindi</string>
+    <string name="plantAddedSuccessful">Bitki kaydedildi.</string>
 </resources>
