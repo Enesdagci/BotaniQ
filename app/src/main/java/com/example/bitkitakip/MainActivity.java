@@ -1,11 +1,13 @@
 package com.example.bitkitakip;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -23,6 +25,12 @@ public class MainActivity extends AppCompatActivity {
         plantsButton = findViewById(R.id.buttonPlants);
         addPlantButton = findViewById(R.id.buttonAddPlant);
         settingsButton = findViewById(R.id.buttonSettings);
+
+        SharedPreferences sp = getSharedPreferences(SettingsActivity.SETTING_FILE,MODE_PRIVATE);
+        boolean night = sp.getBoolean("NightTheme", false);
+        AppCompatDelegate.setDefaultNightMode(night
+            ? AppCompatDelegate.MODE_NIGHT_YES
+            : AppCompatDelegate.MODE_NIGHT_NO);
 
         plantsButton.setOnClickListener(v ->{
             Intent intent = new Intent(this, PlantsActivity.class);
