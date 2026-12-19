@@ -26,7 +26,8 @@ public class PlantAdapter extends
     @Override
     public void onBindViewHolder(PlantHolder holder, int index){
         String[] plant = plants.get(index);
-        holder.nameText.setText(plant[0]);
+        holder.nameText.setText(plant[1]);
+        holder.typeText.setText(plant[2]);
 
         holder.itemView.setOnLongClickListener(v -> {
             listener.delete(Long.parseLong(plant[0]));
@@ -39,9 +40,11 @@ public class PlantAdapter extends
     }
     static class PlantHolder extends RecyclerView.ViewHolder{
         TextView nameText;
+        TextView typeText;
         PlantHolder(View view){
             super(view);
             nameText = view.findViewById(R.id.namePlant);
+            typeText = view.findViewById(R.id.typePlant);
         }
     }
 }
