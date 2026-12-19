@@ -12,4 +12,5 @@
     <string name="buttonSave">Kaydet</string>
     <string name="themeSettings">Tema ayarı</string>
     <string name="settingWelcome">Ayarlara Hoşgeldiniz</string>
+    <string name="plantDeleted">Bitki Silindi</string>
 </resources>
