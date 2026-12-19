@@ -27,7 +27,7 @@ public class SettingsActivity extends AppCompatActivity {
         sp.edit().putInt("openingCount", opening).apply();
 
         if (opening == 1){
-            Toast.makeText(this,R.string.settingWelcome, Toast.LENGTH_LONG).show();
+            Toast.makeText(this, R.string.settingWelcome, Toast.LENGTH_LONG).show();
         }
 
         MaterialSwitch themeSwitch = findViewById(R.id.themeSwitch);
