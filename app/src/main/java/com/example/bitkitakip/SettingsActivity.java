@@ -51,7 +51,7 @@ public class SettingsActivity extends AppCompatActivity {
 
         returnButton.setOnClickListener(v -> {
             Intent intent = new Intent(this, MainActivity.class);
-            startActivity(intent);
+            finish();
         });
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
