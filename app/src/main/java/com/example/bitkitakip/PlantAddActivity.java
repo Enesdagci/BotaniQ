@@ -16,6 +16,7 @@ public class PlantAddActivity extends AppCompatActivity {
     private DatabaseHelper db;
     private EditText name_plant;
     private EditText type_plant;
+    private EditText watering_plant;
     private Button button_save;
     private Button button_return;
 
@@ -27,23 +28,35 @@ public class PlantAddActivity extends AppCompatActivity {
         setContentView(R.layout.plant_add);
 
         db = new DatabaseHelper(this);
+
         name_plant = findViewById(R.id.plants_name);
         type_plant = findViewById(R.id.plants_types);
+        watering_plant = findViewById(R.id.plants_watering);
+
         button_save = findViewById(R.id.buttonSavePlant);
         button_return = findViewById(R.id.buttonReturnAP);
 
         button_save.setOnClickListener(v -> {
             String name = name_plant.getText().toString().trim();
             String type = type_plant.getText().toString().trim();
-            if (name.isEmpty() || type.isEmpty()){
+            String watering = watering_plant.getText().toString().trim();
+            if (name.isEmpty() || type.isEmpty() || watering.isEmpty()){
                 Toast.makeText(this, R.string.plantAddWarning,
                         Toast.LENGTH_SHORT).show();
                 return;
             }
-            db.addPlant(name, type);
+
+            int water = Integer.parseInt(watering);
+            if (water < 1 || 30 < water){
+                Toast.makeText(this, R.string.plantWaterWarning,
+                        Toast.LENGTH_SHORT).show();
+                return;
+            }
+            db.addPlant(name, type, watering);
             Toast.makeText(this,R.string.plantAddedSuccessful,Toast.LENGTH_SHORT).show();
             name_plant.setText("");
             type_plant.setText("");
+            watering_plant.setText("");
 
         });
         button_return.setOnClickListener(v -> {
