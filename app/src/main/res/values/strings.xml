@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">BitkiTakip</string>
+    <string name="app_name">BotaniQ</string>
     <string name="appTitle" translatable="false">BotaniQ</string>
     <string name="buttonPlants">Bitkilerim</string>
     <string name="buttonAddPlant">Bitki Ekle</string>
