@@ -11,11 +11,12 @@ import java.util.List;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String DB_NAME = "plants.db";
-    private static final int DB_VERSIN = 1;
+    private static final int DB_VERSIN = 2;
     public static final String TABLE = "plants";
     public static final String COL_ID = "id";
     public static final String COL_NAME = "plant_name";
     public static final String COL_TYPE = "plant_type";
+    public static final String  COL_INTERVAL ="plant_watering";
 
     public DatabaseHelper(Context context){
         super(context, DB_NAME, null, DB_VERSIN);
@@ -27,7 +28,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.execSQL("Create TABLE " + TABLE + " (" +
                 COL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 COL_NAME + " TEXT NOT NULL, " +
-                COL_TYPE + " TEXT)");
+                COL_TYPE + " TEXT, " +
+                COL_INTERVAL + " INTEGER NOT NULL) ");
     }
 
     @Override
@@ -37,12 +39,13 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     }
 
     // Inserting Data
-    public long addPlant(String name, String type){
+    public long addPlant(String name, String type, String watering){
         SQLiteDatabase db = getWritableDatabase();
 
         ContentValues values = new ContentValues();
         values.put(COL_NAME, name);
         values.put(COL_TYPE, type);
+        values.put(COL_INTERVAL, watering);
 
         long newId = db.insert(TABLE,null, values);
         return newId;
@@ -61,16 +64,19 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         cursor.getColumnIndexOrThrow(COL_NAME));
                 String type = cursor.getString(
                         cursor.getColumnIndexOrThrow(COL_TYPE));
-                lists.add(new String[]{id, name, type});
+                String watering = cursor.getString(
+                        cursor.getColumnIndexOrThrow(COL_INTERVAL));
+                lists.add(new String[]{id, name, type, watering});
             }
         }
         return lists;
     }
     // Updating Data
-    public  int updatePlant(long id, String name, String type){
+    public  int updatePlant(long id, String name, String type, String watering){
         ContentValues values = new ContentValues();
         values.put(COL_NAME, name);
         values.put(COL_TYPE, type);
+        values.put(COL_INTERVAL, watering);
 
         return  getWritableDatabase().update(TABLE, values, COL_ID + " = ?",
                 new String[]{String.valueOf(id)});
