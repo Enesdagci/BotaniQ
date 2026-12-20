@@ -1,5 +1,6 @@
 package com.example.bitkitakip;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -16,6 +17,7 @@ public class PlantAddActivity extends AppCompatActivity {
     private EditText name_plant;
     private EditText type_plant;
     private Button button_save;
+    private Button button_return;
 
 
     @Override
@@ -28,6 +30,7 @@ public class PlantAddActivity extends AppCompatActivity {
         name_plant = findViewById(R.id.plants_name);
         type_plant = findViewById(R.id.plants_types);
         button_save = findViewById(R.id.buttonSavePlant);
+        button_return = findViewById(R.id.buttonReturnAP);
 
         button_save.setOnClickListener(v -> {
             String name = name_plant.getText().toString().trim();
@@ -42,6 +45,10 @@ public class PlantAddActivity extends AppCompatActivity {
             name_plant.setText("");
             type_plant.setText("");
 
+        });
+        button_return.setOnClickListener(v -> {
+            Intent intent = new Intent(this, MainActivity.class);
+            finish();
         });
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
