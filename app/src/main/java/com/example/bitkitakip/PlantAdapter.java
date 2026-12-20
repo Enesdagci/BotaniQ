@@ -28,6 +28,7 @@ public class PlantAdapter extends
         String[] plant = plants.get(index);
         holder.nameText.setText(plant[1]);
         holder.typeText.setText(plant[2]);
+        holder.waterText.setText(plant[3]);
 
         holder.itemView.setOnLongClickListener(v -> {
             listener.delete(Long.parseLong(plant[0]));
@@ -41,10 +42,12 @@ public class PlantAdapter extends
     static class PlantHolder extends RecyclerView.ViewHolder{
         TextView nameText;
         TextView typeText;
+        TextView waterText;
         PlantHolder(View view){
             super(view);
             nameText = view.findViewById(R.id.namePlant);
             typeText = view.findViewById(R.id.typePlant);
+            waterText = view.findViewById(R.id.waterPlant);
         }
     }
 }
