@@ -13,7 +13,7 @@
     <string name="themeSettings">Tema ayarı</string>
     <string name="settingWelcome">Ayarlara Hoşgeldiniz.</string>
     <string name="plantAddWarning">Not boş olamaz!</string>
-    <string name="plantWaterWarning">Bu değer olamaz daha doğru değer giriniz.</string>
+    <string name="plantWaterWarning">Bu değer olamaz Geçerli değer giriniz.</string>
     <string name="plantDeleted">Bitki Silindi</string>
     <string name="plantAddedSuccessful">Bitki kaydedildi.</string>
     <string name="buttonReturn">Ana sayfa</string>
