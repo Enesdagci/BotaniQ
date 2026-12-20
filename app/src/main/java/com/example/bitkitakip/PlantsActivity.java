@@ -1,5 +1,7 @@
 package com.example.bitkitakip;
 import android.os.Bundle;
+import android.widget.Toast;
+
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -33,6 +35,7 @@ public class PlantsActivity extends AppCompatActivity {
     private void refreshList(){
         lists.setAdapter(new PlantAdapter(db.allPlants(), id -> {
             db.deletePlant(id);
+            Toast.makeText(this,R.string.plantDeleted, Toast.LENGTH_SHORT).show();
             refreshList();
         }));
     }
