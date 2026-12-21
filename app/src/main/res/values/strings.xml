@@ -16,7 +16,7 @@
     <string name="plantWaterWarning">Bu değer olamaz Geçerli değer giriniz.</string>
     <string name="plantDeleted">Bitki Silindi</string>
     <string name="plantAddedSuccessful">Bitki kaydedildi.</string>
-    <string name="buttonReturn">Ana sayfa</string>
+    <string name="buttonReturn">Geri Dön</string>
     <string name="dataWarning">Veri alınamadı</string>
     <string name="weatherLoading">Hava durumu yükleniyor...</string>
     <string name="weatherClear">Açık</string>
