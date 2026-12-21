@@ -11,12 +11,17 @@ public class PlantAdapter extends
         RecyclerView.Adapter<PlantAdapter.PlantHolder> {
 
     public interface DeleteListener {void delete(long id);}
+    public interface UpdateListener {void update(long id);}
     private final List<String[]> plants;
     private final DeleteListener listener;
-    public PlantAdapter(List<String[]> plant, DeleteListener listen){
+    private final UpdateListener listener_update;
+    public PlantAdapter(List<String[]> plant, DeleteListener deleteListener, UpdateListener updateListener){
         plants = plant;
-        listener = listen;
+        listener = deleteListener;
+        listener_update = updateListener;
     }
+
+
 
     @Override
     public PlantHolder onCreateViewHolder(ViewGroup parent, int viewType){
@@ -30,6 +35,9 @@ public class PlantAdapter extends
         holder.typeText.setText(plant[2]);
         holder.waterText.setText(plant[3]);
 
+        holder.itemView.setOnClickListener(v -> {
+            listener_update.update(Long.parseLong(plant[0]));
+        });
         holder.itemView.setOnLongClickListener(v -> {
             listener.delete(Long.parseLong(plant[0]));
             return true;
