@@ -26,4 +26,6 @@
     <string name="weatherSnow">Karlı</string>
     <string name="weatherStorm">Fırtınalı</string>
     <string name="weatherUnknown">Bilinmiyor</string>
+    <string name="textPlantEdit">Bitkiyi Düzenle</string>
+    <string name="textPlantUpdate">Bitki güncellendi.</string>
 </resources>
