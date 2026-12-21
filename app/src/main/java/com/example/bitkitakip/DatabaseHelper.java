@@ -71,6 +71,25 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         }
         return lists;
     }
+    public String[] getPlant(long id){
+        SQLiteDatabase db = getReadableDatabase();
+        try(Cursor cursor = db.query(TABLE, null,
+                COL_ID + " = ?", new String[]{String.valueOf(id)},
+                null,null,null)){
+            if (cursor.moveToFirst()){
+                String idText = cursor.getString(
+                        cursor.getColumnIndexOrThrow(COL_ID));
+                String name = cursor.getString(
+                        cursor.getColumnIndexOrThrow(COL_NAME));
+                String type = cursor.getString(
+                        cursor.getColumnIndexOrThrow(COL_TYPE));
+                String watering = cursor.getString(
+                        cursor.getColumnIndexOrThrow(COL_INTERVAL));
+                return new String[]{idText,name,type,watering};
+            }
+        }
+        return null;
+    }
     // Updating Data
     public  int updatePlant(long id, String name, String type, String watering){
         ContentValues values = new ContentValues();
