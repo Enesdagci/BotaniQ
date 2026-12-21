@@ -17,4 +17,13 @@
     <string name="plantDeleted">Bitki Silindi</string>
     <string name="plantAddedSuccessful">Bitki kaydedildi.</string>
     <string name="buttonReturn">Ana sayfa</string>
+    <string name="dataWarning">Veri alınamadı</string>
+    <string name="weatherLoading">Hava durumu yükleniyor...</string>
+    <string name="weatherClear">Açık</string>
+    <string name="weatherCloudy">Bulutlu</string>
+    <string name="weatherFog">Sisli</string>
+    <string name="weatherRain">Yağmurlu</string>
+    <string name="weatherSnow">Karlı</string>
+    <string name="weatherStorm">Fırtınalı</string>
+    <string name="weatherUnknown">Bilinmiyor</string>
 </resources>
