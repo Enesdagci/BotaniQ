@@ -39,13 +39,24 @@ public class PlantsActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+    }
+
+    @Override
+    protected void onResume(){
+        super.onResume();
         refreshList();
     }
     private void refreshList(){
-        lists.setAdapter(new PlantAdapter(db.allPlants(), id -> {
+        lists.setAdapter(new PlantAdapter(db.allPlants(),
+                id -> {
             db.deletePlant(id);
             Toast.makeText(this,R.string.plantDeleted, Toast.LENGTH_SHORT).show();
-            refreshList();
-        }));
+            refreshList();},
+                id -> {
+            Intent intent = new Intent(this, PlantAddActivity.class);
+            intent.putExtra(PlantAddActivity.EXTRA_ID, id);
+            startActivity(intent);
+            }
+        ));
     }
 }
