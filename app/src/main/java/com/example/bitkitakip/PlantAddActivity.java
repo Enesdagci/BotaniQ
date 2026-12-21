@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -19,6 +20,8 @@ public class PlantAddActivity extends AppCompatActivity {
     private EditText watering_plant;
     private Button button_save;
     private Button button_return;
+    public static final String EXTRA_ID = "plant_id";
+    private long plantId = -1;
 
 
     @Override
@@ -36,6 +39,19 @@ public class PlantAddActivity extends AppCompatActivity {
         button_save = findViewById(R.id.buttonSavePlant);
         button_return = findViewById(R.id.buttonReturnAP);
 
+        plantId = getIntent().getLongExtra(EXTRA_ID, -1);
+
+        if (plantId != -1){
+            String[] plant = db.getPlant(plantId);
+            if (plant != null){
+                name_plant.setText(plant[1]);
+                type_plant.setText(plant[2]);
+                watering_plant.setText(plant[3]);
+                TextView title = findViewById(R.id.plantAddTitle);
+                title.setText(R.string.textPlantEdit);
+            }
+        }
+
         button_save.setOnClickListener(v -> {
             String name = name_plant.getText().toString().trim();
             String type = type_plant.getText().toString().trim();
@@ -52,12 +68,17 @@ public class PlantAddActivity extends AppCompatActivity {
                         Toast.LENGTH_SHORT).show();
                 return;
             }
-            db.addPlant(name, type, watering);
-            Toast.makeText(this,R.string.plantAddedSuccessful,Toast.LENGTH_SHORT).show();
-            name_plant.setText("");
-            type_plant.setText("");
-            watering_plant.setText("");
-
+            if (plantId == -1) {
+                db.addPlant(name, type, watering);
+                Toast.makeText(this, R.string.plantAddedSuccessful, Toast.LENGTH_SHORT).show();
+                name_plant.setText("");
+                type_plant.setText("");
+                watering_plant.setText("");
+            }else {
+                db.updatePlant(plantId,name,type,watering);
+                Toast.makeText(this, R.string.textPlantUpdate, Toast.LENGTH_SHORT).show();
+                finish();
+            }
         });
         button_return.setOnClickListener(v -> {
             Intent intent = new Intent(this, MainActivity.class);
