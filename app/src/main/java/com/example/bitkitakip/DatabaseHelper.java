@@ -11,12 +11,13 @@ import java.util.List;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String DB_NAME = "plants.db";
-    private static final int DB_VERSIN = 2;
+    private static final int DB_VERSIN = 3;
     public static final String TABLE = "plants";
     public static final String COL_ID = "id";
     public static final String COL_NAME = "plant_name";
     public static final String COL_TYPE = "plant_type";
-    public static final String  COL_INTERVAL ="plant_watering";
+    public static final String COL_INTERVAL ="plant_watering";
+    public static final String COL_LAST_WATER = "plant_last_watered";
 
     public DatabaseHelper(Context context){
         super(context, DB_NAME, null, DB_VERSIN);
@@ -29,7 +30,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 COL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 COL_NAME + " TEXT NOT NULL, " +
                 COL_TYPE + " TEXT, " +
-                COL_INTERVAL + " INTEGER NOT NULL) ");
+                COL_INTERVAL + " INTEGER NOT NULL, " +
+                COL_LAST_WATER + " INTEGER) ");
     }
 
     @Override
@@ -66,7 +68,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         cursor.getColumnIndexOrThrow(COL_TYPE));
                 String watering = cursor.getString(
                         cursor.getColumnIndexOrThrow(COL_INTERVAL));
-                lists.add(new String[]{id, name, type, watering});
+                String last_water = cursor.getString(
+                        cursor.getColumnIndexOrThrow(COL_LAST_WATER));
+                lists.add(new String[]{id, name, type, watering, last_water});
             }
         }
         return lists;
@@ -85,7 +89,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         cursor.getColumnIndexOrThrow(COL_TYPE));
                 String watering = cursor.getString(
                         cursor.getColumnIndexOrThrow(COL_INTERVAL));
-                return new String[]{idText,name,type,watering};
+                String last_water = cursor.getString(
+                        cursor.getColumnIndexOrThrow(COL_LAST_WATER));
+                return new String[]{idText,name,type,watering,last_water};
             }
         }
         return null;
@@ -98,6 +104,14 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         values.put(COL_INTERVAL, watering);
 
         return  getWritableDatabase().update(TABLE, values, COL_ID + " = ?",
+                new String[]{String.valueOf(id)});
+    }
+
+    public int lastWaterPlant(long id){
+        ContentValues values = new ContentValues();
+        values.put(COL_LAST_WATER, System.currentTimeMillis());
+
+        return getWritableDatabase().update(TABLE, values,COL_ID + " =?",
                 new String[]{String.valueOf(id)});
     }
     // Deleting Data
