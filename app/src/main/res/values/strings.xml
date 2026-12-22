@@ -31,4 +31,9 @@
     <string name="lastWateredPlant">En Son sulanan gün</string>
     <string name="buttonWater">Bitkiyi sula</string>
     <string name="buttonWatered">Bitki sulandı</string>
+    <string name="textNeverWater">Bitki sulanmadı</string>
+    <string name="textWater">Bitki sulanmadı</string>
+    <string name="textNextWater">Son sulama: %1$s\n</string>
+    <string name="textDate">Aradan %2$s\n gün geçti. Bugün sulanmalı!</string>
+
 </resources>
