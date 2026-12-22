@@ -12,9 +12,11 @@ public class PlantAdapter extends
 
     public interface DeleteListener {void delete(long id);}
     public interface UpdateListener {void update(long id);}
+    public interface WaterListener {void water(long id);}
     private final List<String[]> plants;
     private final DeleteListener listener;
     private final UpdateListener listener_update;
+    private final WaterListener
     public PlantAdapter(List<String[]> plant, DeleteListener deleteListener, UpdateListener updateListener){
         plants = plant;
         listener = deleteListener;
@@ -41,6 +43,7 @@ public class PlantAdapter extends
             listener.delete(Long.parseLong(plant[0]));
             return true;
         });
+
     }
     @Override
     public int getItemCount(){
