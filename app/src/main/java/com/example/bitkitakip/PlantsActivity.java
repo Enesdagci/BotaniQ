@@ -51,12 +51,18 @@ public class PlantsActivity extends AppCompatActivity {
                 id -> {
             db.deletePlant(id);
             Toast.makeText(this,R.string.plantDeleted, Toast.LENGTH_SHORT).show();
-            refreshList();},
+            refreshList();
+            },
                 id -> {
             Intent intent = new Intent(this, PlantAddActivity.class);
             intent.putExtra(PlantAddActivity.EXTRA_ID, id);
             startActivity(intent);
-            }
+            },
+                id -> {
+                    Intent intent = new Intent(this, PlantAddActivity.class);
+                    intent.putExtra(PlantAddActivity.EXTRA_ID, id);
+                    startActivity(intent);
+                }
         ));
     }
 }
