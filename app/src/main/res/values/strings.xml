@@ -28,4 +28,6 @@
     <string name="weatherUnknown">Bilinmiyor</string>
     <string name="textPlantEdit">Bitkiyi Düzenle</string>
     <string name="textPlantUpdate">Bitki güncellendi.</string>
+    <string name="lastWateredPlant">En Son sulanan gün</string>
+    <string name="buttonWatered">Bitki sulandı</string>
 </resources>
