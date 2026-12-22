@@ -21,8 +21,6 @@ public class PlantAdapter extends
         listener_update = updateListener;
     }
 
-
-
     @Override
     public PlantHolder onCreateViewHolder(ViewGroup parent, int viewType){
         View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_plant,parent,false);
@@ -34,6 +32,7 @@ public class PlantAdapter extends
         holder.nameText.setText(plant[1]);
         holder.typeText.setText(plant[2]);
         holder.waterText.setText(plant[3]);
+        holder.wateredPText.setText(plant[4]);
 
         holder.itemView.setOnClickListener(v -> {
             listener_update.update(Long.parseLong(plant[0]));
@@ -51,11 +50,13 @@ public class PlantAdapter extends
         TextView nameText;
         TextView typeText;
         TextView waterText;
+        TextView wateredPText;
         PlantHolder(View view){
             super(view);
             nameText = view.findViewById(R.id.namePlant);
             typeText = view.findViewById(R.id.typePlant);
             waterText = view.findViewById(R.id.waterPlant);
+            wateredPText = view.findViewById(R.id.lastWatered);
         }
     }
 }
