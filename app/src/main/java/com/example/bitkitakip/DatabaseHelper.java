@@ -17,7 +17,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String COL_NAME = "plant_name";
     public static final String COL_TYPE = "plant_type";
     public static final String COL_INTERVAL ="plant_watering";
-    public static final String COL_LAST_WATER = "plant_last_watered";
+    public static final String COL_LAST_WATER = "plant_last_watered"; // Tarih ama 1970 ten beri olan ms
 
     public DatabaseHelper(Context context){
         super(context, DB_NAME, null, DB_VERSIN);
