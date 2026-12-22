@@ -59,9 +59,9 @@ public class PlantsActivity extends AppCompatActivity {
             startActivity(intent);
             },
                 id -> {
-                    Intent intent = new Intent(this, PlantAddActivity.class);
-                    intent.putExtra(PlantAddActivity.EXTRA_ID, id);
-                    startActivity(intent);
+            db.lastWaterPlant(id);
+            Toast.makeText(this, R.string.buttonWatered, Toast.LENGTH_SHORT).show();
+            refreshList();
                 }
         ));
     }
