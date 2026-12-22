@@ -35,7 +35,7 @@
         android:layout_height="wrap_content"
         android:text="@string/buttonReturn"
         android:layout_margin="60dp"
-        android:backgroundTint="#93C572"
+        android:backgroundTint="@color/light_green"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/themeSwitch"/>

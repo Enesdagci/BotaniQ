@@ -26,7 +26,7 @@
         android:id="@+id/appTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#2E7D32"
+        android:background="@color/dark_green"
         android:gravity="center"
         android:text="@string/appTitle"
         android:textColor="@color/white"
@@ -37,7 +37,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        android:backgroundTint="#93C572"
+        android:backgroundTint="@color/light_green"
         android:text="@string/buttonPlants"
         android:textSize="24sp" />
 
@@ -45,7 +45,7 @@
         android:id="@+id/buttonAddPlant"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:backgroundTint="#93C572"
+        android:backgroundTint="@color/light_green"
         android:text="@string/buttonAddPlant"
         android:textSize="24sp" />
 
@@ -53,7 +53,7 @@
         android:id="@+id/buttonSettings"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:backgroundTint="#93C572"
+        android:backgroundTint="@color/light_green"
         android:text="@string/buttonSettings"
         android:textSize="24sp" />
 
