@@ -12,7 +12,7 @@
     <string name="buttonSave">Kaydet</string>
     <string name="themeSettings">Tema ayarı</string>
     <string name="settingWelcome">Ayarlara Hoşgeldiniz.</string>
-    <string name="plantAddWarning">Not boş olamaz!</string>
+    <string name="plantAddWarning">Burayı doldurunuz!</string>
     <string name="plantWaterWarning">Bu değer olamaz Geçerli değer giriniz.</string>
     <string name="plantDeleted">Bitki Silindi</string>
     <string name="plantAddedSuccessful">Bitki kaydedildi.</string>
@@ -32,8 +32,8 @@
     <string name="buttonWater">Bitkiyi sula</string>
     <string name="buttonWatered">Bitki sulandı</string>
     <string name="textNeverWater">Bitki sulanmadı</string>
-    <string name="textWater">Bitki sulanmadı</string>
-    <string name="textNextWater">Son sulama: %1$s\n</string>
-    <string name="textDate">Aradan %2$s\n gün geçti. Bugün sulanmalı!</string>
-
+    <string name="textNextWater">Son sulama: %1$s\n%2$d gün sonra sulanacak</string>
+    <string name="textDate">Aradan %1$d gün geçti.\nBugün sulanmalı</string>
+    <string name="weatherFormat">%1$s\n%2$s °C %3$s</string>
+    <string name="defaultCity">Çorum</string>
 </resources>
