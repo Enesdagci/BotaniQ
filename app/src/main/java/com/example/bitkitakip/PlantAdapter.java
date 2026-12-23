@@ -45,7 +45,6 @@ public class PlantAdapter extends
         int interval = Integer.parseInt(plant[3]);
         // plant[4] yani veritabanı 4. sütun (Son sulama tarihi) tarihi kaydeder ama 1970ten itibaren ms olarak kayıt çevrimi yap gün olarak
         if (plant[4] == null){
-            holder.wateredButton.setText(R.string.textNeverWater);
             holder.wateredPText.setText(R.string.textNeverWater);
         }else {
             long last_water = Long.parseLong(plant[4]);
@@ -54,7 +53,7 @@ public class PlantAdapter extends
             Context context = holder.itemView.getContext();
             String last_water_date = new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault()).format(new Date(last_water));
             if (day >= interval){
-                holder.wateredPText.setText(context.getString(R.string.textDate, last_water_date));
+                holder.wateredPText.setText(context.getString(R.string.textDate, day));
             }else {
                 holder.wateredPText.setText(context.getString(R.string.textNextWater, last_water_date, interval - day));
             }
