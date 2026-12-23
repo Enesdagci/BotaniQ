@@ -34,6 +34,10 @@
     <string name="textNeverWater">Bitki sulanmadı</string>
     <string name="textNextWater">Son sulama: %1$s\n%2$d gün sonra sulanacak</string>
     <string name="textDate">Aradan %1$d gün geçti.\nBugün sulanmalı</string>
-    <string name="weatherFormat">%1$s\n%2$s °C %3$s</string>
+    <string name="weatherFormat">%1$s\n%2$s °C %3$s\n(Yenilemek için dokunun.)</string>
     <string name="defaultCity">Çorum</string>
+    <string name="denyLocation">Konum izni verilmedi</string>
+    <string name="unknowLocation">Konum bilinmiyor</string>
+    <string name="currentLocation">Şuanki konumunuz</string>
+
 </resources>
