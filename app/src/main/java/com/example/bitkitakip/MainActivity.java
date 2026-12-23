@@ -76,7 +76,7 @@ public class MainActivity extends AppCompatActivity {
 
                 runOnUiThread(()-> {
                     loadings.setVisibility(View.GONE);
-                    weatherText.setText("Çorum\n" + weather[0] + " °C " + describeWeather(code));
+                    weatherText.setText(getString(R.string.weatherFormat, getString(R.string.defaultCity), weather[0], describeWeather(code)));
 
                 });
 
